@@ -462,7 +462,8 @@ body.cookbook-body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  transition: all 0.2s ease;
+  cursor: default;
+  transition: none;
 }
 
 .track-specs {
@@ -621,10 +622,6 @@ body.cookbook-body {
   border-color: var(--c-fire-accent);
   color: #fff;
 }
-.btn-fire-dial:hover {
-  background: #7f1d1d;
-  box-shadow: 0 0 12px var(--c-ember-glow);
-}
 
 /* QUEMADURAS PROGRESIVAS (BORDES CARBONIZADOS Y BRASAS) */
 .burn-level-1 {
@@ -681,10 +678,6 @@ body.cookbook-body {
   background: var(--c-ice-blue);
   border-color: var(--c-ice-silver);
   color: #fff;
-}
-.btn-ice-dial:hover {
-  background: #0f172a;
-  box-shadow: 0 0 12px var(--c-smoke-haze);
 }
 
 /* AHUMADO PROGRESIVO (NIEBLA, HOLLÍN Y OPACIDAD) */
@@ -1196,3 +1189,186 @@ body.cookbook-body {
 .next-archive-title{font:.7rem var(--font-typewriter);font-weight:700}
 .next-archive-description{font:.6rem var(--font-typewriter);color:#d6d3d1}
 @media(max-width:1024px){.header-nav .next-archive-link{width:100%;max-width:none}}
+
+
+/* ==========================================================================
+   DINE & CRY // SELLO DE ARCHIVO PARA LAS ILUSTRACIONES DE COCINA (1955)
+   Sustituye visualmente la marca de las láminas sin editar los PNG originales.
+   ========================================================================== */
+.dish-photo-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+  isolation: isolate;
+  line-height: 0;
+}
+
+.dish-photo-wrap .dish-photo {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.dish-archive-mark {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 164px;
+  max-width: calc(100% - 16px);
+  padding: 5px 8px 5px 7px;
+  border: 1px solid #8b7355;
+  border-left: 4px solid #b7791f;
+  background: rgba(248, 239, 216, 0.97);
+  color: #3f3326;
+  box-shadow: 1px 2px 7px rgba(25, 18, 12, 0.28);
+  font-family: var(--font-typewriter);
+  text-transform: uppercase;
+  pointer-events: none;
+  line-height: 1.08;
+}
+
+.archive-mark-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 21px;
+  height: 24px;
+  padding-right: 6px;
+  border-right: 1px solid currentColor;
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  color: #9a5a13;
+}
+
+.archive-mark-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.archive-mark-copy strong {
+  font-family: var(--font-typewriter);
+  font-size: 0.62rem;
+  letter-spacing: 0.075em;
+  white-space: nowrap;
+}
+
+.archive-mark-copy small {
+  font-family: var(--font-typewriter);
+  font-size: 0.48rem;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  white-space: nowrap;
+}
+
+/* Tronco común: papel de cocina, tinta sepia y latón. */
+.neutral-recipe .dish-archive-mark {
+  border-color: #8b7355;
+  border-left-color: #b7791f;
+  background: rgba(248, 239, 216, 0.97);
+  color: #3f3326;
+}
+.neutral-recipe .archive-mark-icon,
+.neutral-recipe .archive-mark-copy small {
+  color: #986019;
+}
+
+/* Side A / Dolly: sello de inspección de llama abierta, tinta guinda. */
+.fire-recipe .dish-archive-mark {
+  border-color: #7f1d1d;
+  border-left-color: #dc2626;
+  background: rgba(60, 8, 18, 0.96);
+  color: #fff1df;
+  box-shadow: 1px 2px 8px rgba(69, 10, 10, 0.42);
+}
+.fire-recipe .archive-mark-icon,
+.fire-recipe .archive-mark-copy small {
+  color: #fbbf24;
+}
+
+/* Side B / Violet: receta sellada, plata y tinta azul noche. */
+.ice-recipe .dish-archive-mark {
+  border-color: #64748b;
+  border-left-color: #2563eb;
+  background: rgba(235, 242, 248, 0.97);
+  color: #172554;
+  box-shadow: 1px 2px 8px rgba(15, 23, 42, 0.28);
+}
+.ice-recipe .archive-mark-icon,
+.ice-recipe .archive-mark-copy small {
+  color: #2563eb;
+}
+
+/* Crédito canónico del duelo vocal A/B en la receta 08B. */
+.folio-canonical-note {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 4px 8px;
+  border-left: 3px solid var(--c-ice-blue);
+  background: #e0eaf3;
+  color: #1e3a8a;
+  font-family: var(--font-typewriter);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+}
+
+/* Metadatos y anclas bajo cabecera fija. */
+html {
+  scroll-padding-top: 126px;
+}
+.recipe-folio,
+#tronco-comun,
+#side-a-branch,
+#side-b-branch,
+#encrucijada,
+#menu-especial {
+  scroll-margin-top: 126px;
+}
+
+.nav-knob:focus-visible,
+.item-link:focus-visible,
+.btn-menu-route:focus-visible,
+.btn-fork:focus-visible,
+.footer-back-link:focus-visible {
+  outline: 3px solid var(--c-fire-gold);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1024px) {
+  html {
+    scroll-padding-top: 190px;
+  }
+  .recipe-folio,
+  #tronco-comun,
+  #side-a-branch,
+  #side-b-branch,
+  #encrucijada,
+  #menu-especial {
+    scroll-margin-top: 190px;
+  }
+  .dish-archive-mark {
+    right: 6px;
+    bottom: 6px;
+    min-width: 140px;
+    padding: 4px 6px 4px 5px;
+    gap: 5px;
+  }
+  .archive-mark-copy strong {
+    font-size: 0.56rem;
+  }
+  .archive-mark-copy small {
+    font-size: 0.43rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
