@@ -462,7 +462,8 @@ body.cookbook-body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  transition: all 0.2s ease;
+  cursor: default;
+  transition: none;
 }
 
 .track-specs {
@@ -621,10 +622,6 @@ body.cookbook-body {
   border-color: var(--c-fire-accent);
   color: #fff;
 }
-.btn-fire-dial:hover {
-  background: #7f1d1d;
-  box-shadow: 0 0 12px var(--c-ember-glow);
-}
 
 /* QUEMADURAS PROGRESIVAS (BORDES CARBONIZADOS Y BRASAS) */
 .burn-level-1 {
@@ -681,10 +678,6 @@ body.cookbook-body {
   background: var(--c-ice-blue);
   border-color: var(--c-ice-silver);
   color: #fff;
-}
-.btn-ice-dial:hover {
-  background: #0f172a;
-  box-shadow: 0 0 12px var(--c-smoke-haze);
 }
 
 /* AHUMADO PROGRESIVO (NIEBLA, HOLLÍN Y OPACIDAD) */
